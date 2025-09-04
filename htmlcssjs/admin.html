@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - VolunTech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../htmlcssjs/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+ 
+    <nav class="nav">
+        <div class="container">
+            <div class="nav__wrap">
+                <a href="index.html" class="brand">
+                    <span class="brand__name">RUKA SOLIDARNOSTI</span>
+                </a>
+                
+                <div class="menu">
+                    <a href="#" class="menu__link" id="logoutLink">Odjavi se</a>
+                </div>
+
+                <button class="hamburger" id="hamburgerToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile">
+            <a href="index.html" class="mobile__link">Početna</a>
+            <a href="#" class="mobile__link" id="mobileLogoutLink">Odjavi se</a>
+        </div>
+    </nav>
+
+    <main class="admin-page">
+        <div class="container">
+            <div class="admin-header">
+                <div class="admin-title">
+                    <h1>Admin Panel</h1>
+                    <p class="admin-subtitle">Upravljanje događajima i korisnicima</p>
+                </div>
+                <div class="admin-actions">
+                    <button class="btn-primary" id="addEventBtn">
+                        <i class="fas fa-plus"></i> Dodaj događaj
+                    </button>
+                    <a href="./admin-user.html" class="btn-secondary">
+                        <i class="fas fa-users"></i> Upravljaj korisnicima
+                    </a>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalEvents">0</h3>
+                        <p>Ukupno događaja</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Registrovanih korisnika</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalRegistrations">0</h3>
+                        <p>Ukupno prijava</p>
+                    </div>
+                </div>
+            </div>
+
+        
+            <div class="admin-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Pretraži događaje...">
+                </div>
+                <div class="filter-controls">
+                    <select id="categoryFilter">
+                        <option value="">Sve kategorije</option>
+                        <option value="1">Humanost</option>
+                        <option value="2">Životna okolina</option>
+                        <option value="3">Kultura</option>
+                        <option value="4">Nauka</option>
+                        <option value="5">Sport</option>
+                    </select>
+                    <button class="btn-filter" id="filterBtn">
+                        <i class="fas fa-filter"></i> Filtriraj
+                    </button>
+                    <button class="btn-clear" id="clearBtn">
+                        <i class="fas fa-times"></i> Očisti
+                    </button>
+                </div>
+            </div>
+
+           
+            <div class="admin-table">
+                <div class="table-header">
+                    <h2>Svi događaji</h2>
+                    <div class="table-info">
+                        <span id="eventsCount">0 događaja</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="eventsTable">
+                        <thead>
+                            <tr>
+                                <th>Naziv</th>
+                                <th>Kategorija</th>
+                                <th>Lokacija</th>
+                                <th>Datum</th>
+                                <th>Vreme</th>
+                                <th>Prijave</th>
+                                <th>Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventsTableBody">
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Dodaj novi događaj</h2>
+                <span class="close" id="closeEventModal">&times;</span>
+            </div>
+            <form id="eventForm" class="modal-form">
+                <input type="hidden" id="eventId">
+                
+                <div class="form-group">
+                    <label for="eventName">Naziv događaja *</label>
+                    <input type="text" id="eventName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventCategory">Kategorija *</label>
+                        <select id="eventCategory" required>
+                            <option value="">Izaberi kategoriju</option>
+                            <option value="1">Humanost</option>
+                            <option value="2">Životna okolina</option>
+                            <option value="3">Kultura</option>
+                            <option value="4">Nauka</option>
+                            <option value="5">Sport</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventLocation">Lokacija *</label>
+                        <input type="text" id="eventLocation" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Datum *</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Vreme *</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription">Opis događaja *</label>
+                    <textarea id="eventDescription" rows="4" required></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelEventBtn">Otkaži</button>
+                    <button type="submit" class="btn-save">Sačuvaj</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   
+    <div id="deleteModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Potvrdi brisanje</h2>
+                <span class="close" id="closeDeleteModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Da li ste sigurni da želite da obrišete ovaj događaj?</p>
+                <p><strong id="deleteEventName"></strong></p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="cancelDeleteBtn">Otkaži</button>
+                <button type="button" class="btn-delete" id="confirmDeleteBtn">Obriši</button>
+            </div>
+        </div>
+    </div>
+
+ 
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Učitavam...</p>
+    </div>
+
+    <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

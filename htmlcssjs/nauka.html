@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nauka - Volontiranje</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <header class="nav">
+    <div class="container nav__wrap">
+      <a href="index.html" class="brand" aria-label="Početna">
+        <span class="brand__name">RUKA SOLIDARNOSTI</span>
+      </a>
+
+      <nav class="menu" aria-label="Glavna navigacija">
+        <a class="menu__link" href="../index.html">Početna</a>
+        <a class="menu__link" href="registracija.html">Registracija</a>
+        <a class="menu__btn" href="login.html">Prijava</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav id="mobileMenu" class="mobile" hidden>
+      <a class="mobile__link" href="../index.html">Početna</a>
+      <a class="mobile__link" href="registracija.html">Registracija</a>
+      <a class="mobile__btn" href="login.html">Prijava</a>
+    </nav>
+  </header>
+
+    <main class="category-page">
+        <div class="container">
+            <section class="category-hero">
+                <h1>Nauka</h1>
+                <p class="category-description">
+                    Doprinesi širenju naučne pismenosti i popularizaciji nauke u zajednici. Kroz volontiranje možete pomagati 
+                    u organizaciji naučnih sajmova, edukacionih radionica za decu i mlade, asistiraju u laboratorijama, 
+                    mentorstvu darovite dece ili učestvovati u citizen science projektima. Pomoć u stvaranju budućih naučnika i istraživača.
+                </p>
+                <div class="category-stats">
+                    <div class="stat">
+                        <span class="stat-number">97</span>
+                        <span class="stat-label">Aktivnih volontera</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">34</span>
+                        <span class="stat-label">Naučnih radionica</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">890</span>
+                        <span class="stat-label">Dece obuhvaćeno</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="image-gallery">
+                <div class="gallery-container">
+                    <button class="gallery-btn prev-btn" id="prevBtn">&lt;</button>
+                    <div class="gallery-wrapper">
+                        <div class="gallery-track" id="galleryTrack">
+                            <div class="gallery-slide">
+                                <img src="../images/scientist.jpg" alt="Naučne aktivnosti">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/scientist2.jpg" alt="Laboratorijski rad">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/scientist3.jpg" alt="Edukacione radionice">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/scientist4.jpg" alt="Mentorstvo dece">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/scientist5.jpg" alt="Naučni sajmovi">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="gallery-btn next-btn" id="nextBtn">&gt;</button>
+                </div>
+                <div class="gallery-indicators" id="galleryIndicators"></div>
+            </section>
+
+            <section class="events-section">
+                <h2>Dostupni događaji</h2>
+                <div class="events-container" id="eventsContainer">
+                    <div class="loading-message">
+                        <p>Učitavamo dostupne događaje...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="other-categories">
+                <h2>Druge oblasti volontiranja</h2>
+                <div class="categories-grid">
+                    <a href="humanost.html" class="category-card">
+                        <div class="category-icon">❤️</div>
+                        <h3>Humanost</h3>
+                        <p>Pomažite socijalno ugroženima </p>
+                    </a>
+                    <a href="zivotna-okolina.html" class="category-card">
+                        <div class="category-icon">🌱</div>
+                        <h3>Životna okolina</h3>
+                        <p>Zaštitite prirodu za buduće generacije</p>
+                    </a>
+                    <a href="nauka.html" class="category-card">
+                        <div class="category-icon">🔬</div>
+                        <h3>Nauka</h3>
+                        <p>Promoviši naučnu pismenost u društvu</p>
+                    </a>
+                    <a href="sport.html" class="category-card">
+                        <div class="category-icon">⚽</div>
+                        <h3>Sport</h3>
+                        <p>Razvijajte zdrav životni stil kroz sport</p>
+                    </a>
+                   <a href="kultura.html" class="category-card">
+                        <div class="category-icon">🎨</div>
+                        <h3>Kultura</h3>
+                        <p>Oživite kulturni život zajednice kroz festivale i izložbe</p>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="../js/firebase-config.js"></script>
+<script type="module" src="../js/nauka.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje prijave</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav__wrap container">
+            <a href="index.html" class="brand">
+                <div class="brand__name">RUKA SOLIDARNOSTI</div>
+            </a>
+            
+            <div class="menu">
+                <a href="events.html" class="menu__link">Događaji</a>
+                <a href="#" onclick="logout()" class="menu__btn">Odjavi se</a>
+            </div>
+            
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <div class="mobile">
+            <a href="events.html" class="mobile__link">Događaji</a>
+            <a href="#" onclick="logout()" class="mobile__btn">Odjavi se</a>
+        </div>
+    </nav>
+
+    <div class="category-page">
+        <div class="category-hero">
+            <div class="container">
+                <h1>📋 Moje prijave</h1>
+                <p class="category-description">
+                    Pregled svih događaja za koje ste se prijavili. 
+                    Možete otkazati prijave ili preuzeti potvrde.
+                </p>
+                
+                <div class="category-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="totalUserRegistrations">-</span>
+                        <span class="stat-label">Ukupno prijava</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="upcomingEvents">-</span>
+                        <span class="stat-label">Predstojeći događaji</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="admin-controls">
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Pretraži događaje...">
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-message" id="loading" style="display: none;">
+            <div class="container">
+                <div class="spinner"></div>
+                <p>Učitavam vaše prijave...</p>
+            </div>
+        </div>
+
+        <div class="events-section">
+            <div class="container">
+                <div class="events-container" id="registrationsGrid">
+                </div>
+                
+                <div class="events-empty" id="noRegistrations" style="display: none;">
+                    <div class="no-events">Nemate prijave za događaje</div>
+                    <div class="check-back">
+                        <a href="events.html" class="btn-primary">Prijavite se za događaj</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="cancelModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Potvrda otkazivanja</h2>
+                <span class="close" id="closeCancelModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cancelEventDetails">
+                </div>
+                <div class="warning-text">
+                    Da li ste sigurni da želite da otkažete prijavu za ovaj događaj?
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelCancelAction">Ne, zadrži prijavu</button>
+                <button class="btn-delete" id="confirmCancelAction">Da, otkaži prijavu</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="cancelSuccessModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Prijava je otkazana</h2>
+                <span class="close" id="closeCancelSuccessModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">✅</div>
+                    <p>Vaša prijava je uspešno otkazana.</p>
+                    <p style="color: var(--muted); font-size: 14px;">
+                        Možete se ponovo prijaviti za ovaj događaj ako želite.
+                    </p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-save" id="closeCancelSuccessBtn">U redu</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+    
+    <script type="module" src="../js/user-event.js"></script>
+</body>
+</html>

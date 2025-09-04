@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport - Volontiranje</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <header class="nav">
+    <div class="container nav__wrap">
+      <a href="index.html" class="brand" aria-label="Početna">
+        <span class="brand__name">RUKA SOLIDARNOSTI</span>
+      </a>
+
+      <nav class="menu" aria-label="Glavna navigacija">
+        <a class="menu__link" href="../index.html">Početna</a>
+        <a class="menu__link" href="registracija.html">Registracija</a>
+        <a class="menu__btn" href="login.html">Prijava</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav id="mobileMenu" class="mobile" hidden>
+      <a class="mobile__link" href="index.html">Početna</a>
+      <a class="mobile__link" href="registracija.html">Registracija</a>
+      <a class="mobile__btn" href="login.html">Prijava</a>
+    </nav>
+  </header>
+
+    <main class="category-page">
+        <div class="container">
+            <section class="category-hero">
+                <h1>Sport</h1>
+                <p class="category-description">
+                    Promoviši zdrav životni stil i sportski duh u zajednici kroz volontiranje na sportskim događajima. 
+                    Možete pomagati u organizaciji turnira, treniranju dece i mladih, asistiraju na sportskim kampovima, 
+                    radu sa osobama sa invaliditetom u adaptive sportu ili organizovanju rekreativnih aktivnosti za starije. 
+                    Sport spaja ljude i gradi bolje društvo.
+                </p>
+                <div class="category-stats">
+                    <div class="stat">
+                        <span class="stat-number">203</span>
+                        <span class="stat-label">Aktivnih volontera</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">76</span>
+                        <span class="stat-label">Sportskih događaja</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3,240</span>
+                        <span class="stat-label">Učesnika</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="image-gallery">
+                <div class="gallery-container">
+                    <button class="gallery-btn prev-btn" id="prevBtn">&lt;</button>
+                    <div class="gallery-wrapper">
+                        <div class="gallery-track" id="galleryTrack">
+                            <div class="gallery-slide">
+                                <img src="../images/sport.jpg" alt="Sportske aktivnosti">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/sport2.jpg" alt="Sportski turniri">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/sport3.jpg" alt="Adaptive sport">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/sport4.jpg" alt="Rekreativne aktivnosti">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/sport5.jpg" alt="Sportski volonteri">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="gallery-btn next-btn" id="nextBtn">&gt;</button>
+                </div>
+                <div class="gallery-indicators" id="galleryIndicators"></div>
+            </section>
+
+            <section class="events-section">
+                <h2>Dostupni događaji</h2>
+                <div class="events-container" id="eventsContainer">
+                    <div class="loading-message">
+                        <p>Učitavamo dostupne događaje...</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="other-categories">
+                <h2>Druge oblasti volontiranja</h2>
+                <div class="categories-grid">
+                    <a href="humanost.html" class="category-card">
+                        <div class="category-icon">❤️</div>
+                        <h3>Humanost</h3>
+                        <p>Pomažite socijalno ugroženima </p>
+                    </a>
+                    <a href="zivotna-okolina.html" class="category-card">
+                        <div class="category-icon">🌱</div>
+                        <h3>Životna okolina</h3>
+                        <p>Zaštitite prirodu za buduće generacije</p>
+                    </a>
+                    <a href="nauka.html" class="category-card">
+                        <div class="category-icon">🔬</div>
+                        <h3>Nauka</h3>
+                        <p>Promoviši naučnu pismenost u društvu</p>
+                    </a>
+                    <a href="sport.html" class="category-card">
+                        <div class="category-icon">⚽</div>
+                        <h3>Sport</h3>
+                        <p>Razvijajte zdrav životni stil kroz sport</p>
+                    </a>
+                    <a href="kultura.html" class="category-card">
+                        <div class="category-icon">🎨</div>
+                        <h3>Kultura</h3>
+                        <p>Oživite kulturni život zajednice kroz festivale i izložbe</p>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Hamburger menu funkcionalnost
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.hidden = isExpanded;
+            hamburger.classList.toggle('active');
+        });
+
+        // Zatvaranje menija kada se klikne na link
+        document.querySelectorAll('.mobile__link, .mobile__btn').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.setAttribute('aria-expanded', 'false');
+                mobileMenu.hidden = true;
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Galerija funkcionalnost
+        const galleryTrack = document.getElementById('galleryTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicatorsContainer = document.getElementById('galleryIndicators');
+        const slides = document.querySelectorAll('.gallery-slide');
+        
+        // Debug - proverava da li su slike učitane
+        const images = document.querySelectorAll('.gallery-slide img');
+        images.forEach((img, index) => {
+            img.onload = () => console.log(`Sport slika ${index + 1} uspešno učitana: ${img.src}`);
+            img.onerror = () => console.error(`GREŠKA pri učitavanju sport slike ${index + 1}: ${img.src}`);
+        });
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        // Kreiranje indikatora
+        for (let i = 0; i < totalSlides; i++) {
+            const indicator = document.createElement('button');
+            indicator.classList.add('indicator');
+            if (i === 0) indicator.classList.add('active');
+            indicator.addEventListener('click', () => goToSlide(i));
+            indicatorsContainer.appendChild(indicator);
+        }
+
+        const indicators = document.querySelectorAll('.indicator');
+
+        function updateSlider() {
+            const translateX = -currentSlide * 100;
+            galleryTrack.style.transform = `translateX(${translateX}%)`;
+            
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Auto-play (opcionalno)
+        setInterval(nextSlide, 5000);
+
+        // Touch/swipe podrška
+        let startX = 0;
+        let endX = 0;
+
+        galleryTrack.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        galleryTrack.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = startX - endX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        }
+
+        // Simulacija učitavanja događaja
+        setTimeout(() => {
+            const eventsContainer = document.getElementById('eventsContainer');
+            eventsContainer.innerHTML = `
+                <p class="no-events">Trenutno nema dostupnih događaja u ovoj kategoriji.</p>
+                <p class="check-back">Molimo proverite ponovo uskoro ili se registrujte da budete obavešteni o novim događajima.</p>
+            `;
+        }, 1500);
+    </script>
+</body>
+</html>

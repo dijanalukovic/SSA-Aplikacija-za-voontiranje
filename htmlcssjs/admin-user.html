@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upravljanje korisnicima - VolunTech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../htmlcssjs/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <nav class="nav">
+        <div class="container">
+            <div class="nav__wrap">
+                <a href="index.html" class="brand">
+                    <span class="brand__name">RUKA SOLIDARNOSTI</span>
+                </a>
+                
+                <div class="menu">
+                    <a href="#" class="menu__link" onclick="logout()">Odjavi se</a>
+                </div>
+
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile">
+            <a href="admin.html" class="mobile__link">Admin Panel</a>
+            <a href="index.html" class="mobile__link">Početna</a>
+            <a href="#" class="mobile__link" onclick="logout()">Odjavi se</a>
+        </div>
+    </nav>
+
+    <main class="admin-page">
+        <div class="container">
+            <div class="admin-header">
+                <div class="admin-title">
+                    <h1>Upravljanje korisnicima</h1>
+                    <p class="admin-subtitle">Pregled i upravljanje registrovanim korisnicima</p>
+                </div>
+                <div class="admin-actions">
+                    <a href="admin.html" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Nazad na Admin Panel
+                    </a>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Ukupno korisnika</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="newUsersThisMonth">0</h3>
+                        <p>Novi ovaj mesec</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="activeUsers">0</h3>
+                        <p>Aktivni korisnici</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Pretraži korisnike po imenu ili emailu...">
+                </div>
+                <div class="filter-controls">
+                    <button class="btn-clear" onclick="clearFilters()">
+                        <i class="fas fa-times"></i> Očisti
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-table">
+                <div class="table-header">
+                    <h2>Svi korisnici</h2>
+                    <div class="table-info">
+                        <span id="usersCount">0 korisnika</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Ime i prezime</th>
+                                <th>Email</th>
+                                <th>Telefon</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Izmeni korisnika</h2>
+                <span class="close" onclick="closeUserModal()">&times;</span>
+            </div>
+            <form id="userForm" class="modal-form">
+                <input type="hidden" id="userId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userName">Ime *</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userSurname">Prezime *</label>
+                        <input type="text" id="userSurname" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userEmail">Email *</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userPhone">Telefon</label>
+                        <input type="tel" id="userPhone">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userRole">Uloga *</label>
+                        <select id="userRole" required>
+                            <option value="user">Korisnik</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="userStatus">Status *</label>
+                        <select id="userStatus" required>
+                            <option value="active">Aktivan</option>
+                            <option value="inactive">Neaktivan</option>
+                            <option value="banned">Blokiran</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeUserModal()">Otkaži</button>
+                    <button type="submit" class="btn-save">Sačuvaj izmene</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="deleteUserModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Potvrdi brisanje</h2>
+                <span class="close" onclick="closeDeleteUserModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Da li ste sigurni da želite da obrišete ovog korisnika?</p>
+                <p><strong id="deleteUserName"></strong></p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeDeleteUserModal()">Otkaži</button>
+                <button type="button" class="btn-delete" onclick="confirmUserDelete()">Obriši </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Učitavam...</p>
+    </div>
+
+    <script type="module" src="./js/admin-users.js"></script>
+    <script>
+        function toggleMobileMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const mobile = document.querySelector('.mobile');
+            hamburger.classList.toggle('active');
+            mobile.style.display = mobile.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function logout() {
+            if (confirm('Da li ste sigurni da se želite odjaviti?')) {
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('userRole');
+                sessionStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+    <script type="module" src="../js/admin-user.js"></script>
+</body>
+</html>

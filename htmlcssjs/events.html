@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dostupni događaji</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav__wrap container">
+            <a href="index.html" class="brand">
+                <div class="brand__name">RUKA SOLIDARNOSTI</div>
+            </a>
+            
+            <div class="menu">
+                <a href="user-event.html" class="menu__link is-active">Moji događaji</a>
+                <a href="events.html" class="menu__link is-active">Događaji</a>
+                <a href="#" onclick="logout()" class="menu__btn">Odjavi se</a>
+            </div>
+            
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <div class="mobile">
+            <a href="events.html" class="mobile__link">Događaji</a>
+            <a href="#" onclick="logout()" class="mobile__btn">Odjavi se</a>
+        </div>
+    </nav>
+
+    <div class="category-page">
+        <div class="category-hero">
+            <div class="container">
+                <h1>🎯 Dostupni događaji</h1>
+                <p class="category-description">
+                    Pronađite i prijavite se na događaje koji vas zanimaju. 
+                    
+                </p>
+                
+                <div class="category-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="totalEvents">-</span>
+                        <span class="stat-label">Ukupno događaja</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="activeEvents">-</span>
+                        <span class="stat-label">Aktivnih</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="admin-controls">
+                <div class="filter-controls">
+                    <button class="btn-filter active" data-category="sve">Sve kategorije</button>
+                    <button class="btn-filter" data-category="humanost">Humanost</button>
+                    <button class="btn-filter" data-category="zivotna-okolina">Životna okolina</button>
+                    <button class="btn-filter" data-category="kultura">Kultura</button>
+                    <button class="btn-filter" data-category="nauka">Nauka</button>
+                    <button class="btn-filter" data-category="sport">Sport</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-message" id="loading" style="display: none;">
+            <div class="container">
+                <div class="spinner"></div>
+                <p>Učitavam događaje...</p>
+            </div>
+        </div>
+
+        <div class="events-section">
+            <div class="container">
+                <div class="events-container" id="eventsGrid">
+                </div>
+                
+                <div class="events-empty" id="noEvents" style="display: none;">
+                    <div class="no-events">Nema događaja u ovoj kategoriji</div>
+                    <div class="check-back">Pokušajte sa drugom kategorijom ili se vratite na sve događaje.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="modal" id="registrationModal">
+    <div class="modal-content modal-small">
+        <div class="modal-header">
+            <h2>Potvrda prijave</h2>
+            <span class="close" id="closeModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div id="eventDetails">
+            </div>
+            <div class="warning-text">
+                Da li ste sigurni da se želite prijaviti za ovaj događaj?
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" id="cancelRegistration">Otkaži</button>
+            <button class="btn-save" id="confirmRegistration">Da, prijavi me</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="successModal">
+    <div class="modal-content modal-small">
+        <div class="modal-header">
+            <h2>Uspešno ste se prijavili!</h2>
+            <span class="close" id="closeSuccessModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div id="successEventDetails">
+            </div>
+            <div style="background: #f0f9ff; border: 1px solid #0ea5e9; border-radius: 8px; padding: 16px; margin: 16px 0; color: #0c4a6e;">
+                <strong>Važno obaveštenje:</strong><br>
+                Molimo vas da dođete <strong>30 minuta pre</strong> zakazanog vremena događaja. 
+                Ovo će vam omogućiti da se registrujete i pripremite za događaj.
+            </div>
+            <p>Detalje o događaju možete pronaći u vašem profilu.</p>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-save" id="closeSuccessBtn">U redu</button>
+        </div>
+    </div>
+</div>
+
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+    
+    <script type="module" src="../js/event.js"></script>
+</body>
+</html>

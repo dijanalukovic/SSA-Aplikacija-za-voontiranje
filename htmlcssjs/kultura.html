@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kultura - Volontiranje</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <header class="nav">
+    <div class="container nav__wrap">
+      <a href="index.html" class="brand" aria-label="Početna">
+        <span class="brand__name">RUKA SOLIDARNOSTI</span>
+      </a>
+
+      <nav class="menu" aria-label="Glavna navigacija">
+        <a class="menu__link" href="../index.html">Početna</a>
+        <a class="menu__link" href="registracija.html">Registracija</a>
+        <a class="menu__btn" href="login.html">Prijava</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav id="mobileMenu" class="mobile" hidden>
+      <a class="mobile__link" href="../index.html">Početna</a>
+      <a class="mobile__link" href="registracija.html">Registracija</a>
+      <a class="mobile__btn" href="login.html">Prijava</a>
+    </nav>
+  </header>
+
+    <main class="category-page">
+        <div class="container">
+            <section class="category-hero">
+                <h1>Kultura</h1>
+                <p class="category-description">
+                    Oživite kulturni život zajednice kroz volontiranje na festivalima, izložbama, pozorišnim predstavama i 
+                    kulturnim događajima. Pomozite u organizaciji kulturnih manifestacija, voditeljstvu kroz muzeje, 
+                    radu sa decom u kreativnim radionicama ili čuvanju kulturnog nasleđa. Vaš doprinos čini kulturu dostupnijom svima.
+                </p>
+                <div class="category-stats">
+                    <div class="stat">
+                        <span class="stat-number">134</span>
+                        <span class="stat-label">Aktivnih volontera</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">89</span>
+                        <span class="stat-label">Podržanih događaja</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">15,600</span>
+                        <span class="stat-label">Posetilaca</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="image-gallery">
+                <div class="gallery-container">
+                    <button class="gallery-btn prev-btn" id="prevBtn">&lt;</button>
+                    <div class="gallery-wrapper">
+                        <div class="gallery-track" id="galleryTrack">
+                            <div class="gallery-slide">
+                                <img src="../images/culture.jpg" alt="Kulturne aktivnosti">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/culture2.jpg" alt="Muzeji i izložbe">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/culture3.jpg" alt="Festivali i predstave">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/culture4.jpg" alt="Kreativne radionice">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/culture5.jpg" alt="Kulturno nasleđe">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="gallery-btn next-btn" id="nextBtn">&gt;</button>
+                </div>
+                <div class="gallery-indicators" id="galleryIndicators"></div>
+            </section>
+
+              <section class="events-section">
+                <h2>Dostupni događaji</h2>
+                <div class="events-container" id="eventsContainer">
+                    <div class="loading-message">
+                        <p>Učitavamo dostupne događaje...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="other-categories">
+                <h2>Druge oblasti volontiranja</h2>
+                <div class="categories-grid">
+                    <a href="humanost.html" class="category-card">
+                        <div class="category-icon">❤️</div>
+                        <h3>Humanost</h3>
+                        <p>Pomažite socijalno ugroženima </p>
+                    </a>
+                    <a href="zivotna-okolina.html" class="category-card">
+                        <div class="category-icon">🌱</div>
+                        <h3>Životna okolina</h3>
+                        <p>Zaštitite prirodu za buduće generacije</p>
+                    </a>
+                    <a href="nauka.html" class="category-card">
+                        <div class="category-icon">🔬</div>
+                        <h3>Nauka</h3>
+                        <p>Promoviši naučnu pismenost u društvu</p>
+                    </a>
+                    <a href="sport.html" class="category-card">
+                        <div class="category-icon">⚽</div>
+                        <h3>Sport</h3>
+                        <p>Razvijajte zdrav životni stil kroz sport</p>
+                    </a>
+                    <a href="kultura.html" class="category-card">
+                        <div class="category-icon">🎨</div>
+                        <h3>Kultura</h3>
+                        <p>Oživite kulturni život zajednice kroz festivale i izložbe</p>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="../js/firebase-config.js"></script>
+<script type="module" src="../js/kultura.js"></script>
+</body>
+</html>

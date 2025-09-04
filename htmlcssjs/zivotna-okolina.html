@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Životna okolina - Volontiranje</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <header class="nav">
+    <div class="container nav__wrap">
+      <a href="index.html" class="brand" aria-label="Početna">
+        <span class="brand__name">RUKA SOLIDARNOSTI</span>
+      </a>
+
+      <nav class="menu" aria-label="Glavna navigacija">
+        <a class="menu__link" href="../index.html">Početna</a>
+        <a class="menu__link" href="registracija.html">Registracija</a>
+        <a class="menu__btn" href="login.html">Prijava</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav id="mobileMenu" class="mobile" hidden>
+      <a class="mobile__link" href="index.html">Početna</a>
+      <a class="mobile__link" href="registracija.html">Registracija</a>
+      <a class="mobile__btn" href="login.html">Prijava</a>
+    </nav>
+  </header>
+
+    <main class="category-page">
+        <div class="container">
+            <section class="category-hero">
+                <h1>Životna okolina</h1>
+                <p class="category-description">
+                    Pridružite se našim aktivnostima za zaštitu životne sredine i doprineste očuvanju prirode za buduće generacije. 
+                    Kroz volontiranje u oblasti ekologije možete učestvovati u čišćenju prirodnih lokacija, sadnji drveća, 
+                    edukaciji građana o održivom razvoju i mnogim drugim aktivnostima koje doprinose zdravijoj planeti.
+                </p>
+                <div class="category-stats">
+                    <div class="stat">
+                        <span class="stat-number">156</span>
+                        <span class="stat-label">Aktivnih volontera</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">42</span>
+                        <span class="stat-label">Završenih projekata</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">2,340</span>
+                        <span class="stat-label">Zasađenih stabala</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="image-gallery">
+                <div class="gallery-container">
+                    <button class="gallery-btn prev-btn" id="prevBtn">&lt;</button>
+                    <div class="gallery-wrapper">
+                        <div class="gallery-track" id="galleryTrack">
+                            <div class="gallery-slide">
+                                <img src="../images/environment.jpg" alt="Zaštita životne sredine">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/environment2.jpg" alt="Sadnja drveća">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/environment3.jpg" alt="Čišćenje prirode">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/environment4.jpg" alt="Ekološke aktivnosti">
+                            </div>
+                            <div class="gallery-slide">
+                                <img src="../images/environment5.jpg" alt="Volonteri u prirodi">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="gallery-btn next-btn" id="nextBtn">&gt;</button>
+                </div>
+                <div class="gallery-indicators" id="galleryIndicators"></div>
+            </section>
+
+            
+
+            <section class="events-section">
+                <h2>Dostupni događaji</h2>
+                <div class="events-container" id="eventsContainer">
+                    <div class="loading-message">
+                        <p>Učitavamo dostupne događaje...</p>
+                    </div>
+                </div>
+            </section>
+            <section class="other-categories">
+                <h2>Druge oblasti volontiranja</h2>
+                <div class="categories-grid">
+                    <a href="humanost.html" class="category-card">
+                        <div class="category-icon">❤️</div>
+                        <h3>Humanost</h3>
+                        <p>Pomažite socijalno ugroženima </p>
+                    </a>
+                    <a href="zivotna-okolina.html" class="category-card">
+                        <div class="category-icon">🌱</div>
+                        <h3>Životna okolina</h3>
+                        <p>Zaštitite prirodu za buduće generacije</p>
+                    </a>
+                    <a href="nauka.html" class="category-card">
+                        <div class="category-icon">🔬</div>
+                        <h3>Nauka</h3>
+                        <p>Promoviši naučnu pismenost u društvu</p>
+                    </a>
+                    <a href="sport.html" class="category-card">
+                        <div class="category-icon">⚽</div>
+                        <h3>Sport</h3>
+                        <p>Razvijajte zdrav životni stil kroz sport</p>
+                    </a>
+                    <a href="kultura.html" class="category-card">
+                        <div class="category-icon">🎨</div>
+                        <h3>Kultura</h3>
+                        <p>Oživite kulturni život zajednice kroz festivale i izložbe</p>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="../js/firebase-config.js"></script>
+<script type="module" src="../js/zivotna-okolina.js"></script>
+</body>
+</html>
